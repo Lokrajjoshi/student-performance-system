@@ -165,6 +165,12 @@ with tab2:
         summary.columns = ["Parental_Involvement", "Average_Exam_Score"]
         st.dataframe(summary)
 
+        st.subheader("Factors affecting Exam Score")
+        corr = filtered.corr(numeric_only=True)["Exam_Score"]
+        corr = corr.drop(["Exam_Score", "Study_Efficiency"]).round(2)
+        st.write("Correlation of each numeric column with Exam_Score:")
+        st.dataframe(corr.sort_values(ascending=False).to_frame("Correlation"))
+
         st.download_button("Download filtered data as CSV",
                            filtered.to_csv(index=False),
                            file_name="filtered_students.csv",
